@@ -1,0 +1,56 @@
+{
+  "name": "xuanke-helper",
+  "productName": "选课助手",
+  "version": "1.0.0",
+  "description": "选课助手：解析教务系统课表文本，检测时间冲突，多方案对比",
+  "main": "main.js",
+  "author": "Jiiio9",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jiiio9/course-planner.git"
+  },
+  "homepage": "https://github.com/jiiio9/course-planner#readme",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test.js",
+    "icon": "node icon.js",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.xuanke.helper",
+    "productName": "选课助手",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "style.css",
+      "parser.js",
+      "app.js",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "artifactName": "选课助手.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0",
+    "pngjs": "^7.0.0"
+  }
+}

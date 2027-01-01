@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'">
+  <title>选课助手</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="errorBanner" class="error-banner" style="display:none"></div>
+  <header class="topbar">
+    <div class="logo">📅 选课助手</div>
+    <div class="scheme-tabs" id="schemeTabs"></div>
+    <div class="topbar-right">
+      <span id="conflictBadge"></span>
+      <select id="weekSelect" title="选择查看的周次"></select>
+      <button id="btnSettings" title="设置学期、总周数、每节课时间">⚙ 设置</button>
+      <button id="btnExport" title="导出备份文件">导出</button>
+      <button id="btnImport" title="从备份文件导入">导入</button>
+      <button id="btnPrint" title="打印课程表">打印</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="paste-box">
+        <h3>① 粘贴课程信息</h3>
+        <textarea id="pasteInput" placeholder="从教务系统复制课程信息（可一次复制多门课），粘贴到这里…"></textarea>
+        <div class="btn-row">
+          <button id="pasteBtn" class="ghost">📋 一键粘贴</button>
+          <button id="parseBtn" class="primary">识别添加</button>
+        </div>
+        <div id="parseMsg" class="parse-msg"></div>
+      </section>
+      <section class="course-list-section">
+        <h3>② 课程清单 <span class="muted">（点击徽标切换必修/选修）</span>
+          <button id="btnClearAll" class="clear-btn" title="删除所有课程">清空</button>
+        </h3>
+        <ul id="courseList" class="course-list"></ul>
+      </section>
+    </aside>
+
+    <main class="main">
+      <h2 class="semester-title">课表<span id="semesterName"></span></h2>
+      <div class="timetable-wrap">
+        <div id="emptyHint" class="empty-hint">
+          <div>📋 还没有课程</div>
+          <div class="empty-sub">从教务系统复制课程信息，粘贴到左侧框内，点击「识别添加」</div>
+        </div>
+        <div id="timetable"></div>
+      </div>
+      <div id="conflictPanel" class="conflict-panel"></div>
+    </main>
+  </div>
+
+  <dialog id="settingsDlg" class="settings-dlg">
+    <h3>设置</h3>
+    <div class="set-row">
+      <label>学期名称</label>
+      <input id="setSemester" type="text" placeholder="如：2026-2027学年第一学期">
+    </div>
+    <div class="set-row">
+      <label>学期总周数</label>
+      <input id="setWeeks" type="number" min="1" max="40">
+    </div>
+    <div class="set-row">
+      <label>每节课时间</label>
+      <table class="set-table">
+        <thead><tr><th>节次</th><th>开始</th><th>结束</th></tr></thead>
+        <tbody id="setPeriodRows"></tbody>
+      </table>
+      <button id="setReset" class="ghost">恢复默认时间</button>
+    </div>
+    <div class="set-actions">
+      <button id="setCancel" class="ghost">取消</button>
+      <button id="setSave" class="primary">保存</button>
+    </div>
+  </dialog>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
