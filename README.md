@@ -6,7 +6,7 @@
 
 ## 怎么用
 
-1. 从 [Releases](https://github.com/jiiio9/course-planner/releases/latest) 下载 **`选课助手.exe`**（免安装的单文件版本，第一次启动稍慢属正常），或本地执行 `npm run dist` 后运行 `dist\选课助手.exe`
+1. 从 [Releases](https://github.com/jiiio9/course-planner/releases/latest) 下载 **`CoursePlanner.exe`**（免安装的单文件版本，第一次启动稍慢属正常），或本地执行 `npm run dist` 后运行 `dist\选课助手.exe`
 2. 在教务系统选课页面复制课程信息（可以一次复制多门课），粘贴到左侧框，点「识别添加」
 3. 必修课固定显示在课表上；选修课默认加入所有方案，可勾选/取消
 4. 顶部可切换 **方案A / 方案B**（点「+ 添加方案」新建），每套方案可勾选不同的选修组合，来回切换对比哪套不冲突
